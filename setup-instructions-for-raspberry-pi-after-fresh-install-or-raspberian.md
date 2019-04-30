@@ -37,9 +37,12 @@ tar -zxvf Python-3.5.2.tgz
 ```
 ...and then compile with:
 
+```
 cd Python-3.5.2
 ./configure     
+make
 sudo make install 
+```
 Save your SD card space:
 
 cd ..
