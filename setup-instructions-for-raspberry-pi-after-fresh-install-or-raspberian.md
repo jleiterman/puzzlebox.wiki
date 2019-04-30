@@ -45,6 +45,7 @@ cd ..
 sudo rm -fr ./Python-3.5.2*
 Now test with:
 
+```
 cd
 python3 --version
 # output: "Python 3.5.2"
@@ -58,3 +59,7 @@ Update your default pip installation with:
 
 sudo pip3 install -U pip
 sudo pip3 install -U setuptools
+```
+
+### add luma.oled
+### add Adafruit_Python_DHT
