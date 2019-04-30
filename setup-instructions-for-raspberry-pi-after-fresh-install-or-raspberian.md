@@ -85,5 +85,5 @@ sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3
 ### add Adafruit_Python_DHT
 
 
-### enable the SSD? drivers
-1
+### enable the I2C device
+
