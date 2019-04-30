@@ -77,4 +77,13 @@ sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3
 
 
 ### add luma.oled
+
+`sudo apt-get install python3-dev python3-pip libfreetype6-dev libjpeg-dev build-essential`
+`sudo -H pip install --upgrade luma.oled`
+
+
 ### add Adafruit_Python_DHT
+
+
+### enable the SSD? drivers
+1
