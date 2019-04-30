@@ -17,7 +17,44 @@ uncomment lines
 framebuffer_width=1200
 framebuffer_height=720
 
+## update and upgrade
+`sudo apt-get update`
+`sudo apt-get dist-upgrade`
 
-## switch to python 3
+## upgrade and switch to python 3
 
+sudo apt-get install build-essential libc6-dev
+sudo apt-get install libncurses5-dev libncursesw5-dev libreadline6-dev
+sudo apt-get install libdb5.3-dev libgdbm-dev libsqlite3-dev libssl-dev
+sudo apt-get install libbz2-dev libexpat1-dev liblzma-dev zlib1g-dev
+The rest is simple. First download and extract...
 
+cd $HOME
+wget https://www.python.org/ftp/python/3.5.2/Python-3.5.2.tgz
+tar -zxvf Python-3.5.2.tgz
+...and then compile with:
+
+cd Python-3.5.2
+./configure       # 3 min 13 s
+# We have 4 processors, so let's use 4 threads
+make -j4          # 8 min 29 s
+sudo make install # ~ 4 min
+Save your SD card space:
+
+cd ..
+sudo rm -fr ./Python-3.5.2*
+Now test with:
+
+cd
+python3 --version
+# output: "Python 3.5.2"
+pip3 list
+# output: 
+# pip (8.1.1)
+# setuptools (20.10.1)
+# You are using pip version 8.1.1, however version 8.1.2 is available.
+# You should consider upgrading via the 'pip install --upgrade pip' command.
+Update your default pip installation with:
+
+sudo pip3 install -U pip
+sudo pip3 install -U setuptools
