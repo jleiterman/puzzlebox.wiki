@@ -65,5 +65,16 @@ sudo pip3 install -U pip
 sudo pip3 install -U setuptools
 ```
 
+delete un-needed revisions
+```
+Code: Select all
+cd /etc
+sudo apt-get remove python2.7
+sudo apt-get autoremove
+```
+
+sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3 10
+
+
 ### add luma.oled
 ### add Adafruit_Python_DHT
