@@ -86,4 +86,33 @@ sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3
 
 
 ### enable the I2C device
+sudo apt-get install -y python-imaging python-smbus i2c-tools
 
+http://ozzmaker.com/i2c/
+
+:
+
+Place a hash '#' in front of blacklist i2c-bcm2708
+If the above file is blank or doesn't exist, then skip the above step
+
+You now need to edit the modules conf file.
+
+pi@raspberrypi ~ $ sudo nano /etc/modules
+Add these two lines;
+
+i2c-dev
+i2c-bcm2708
+Update /boot/config.txt
+
+`sudo vi /boot/config.txt`
+Add to the bottom;
+```
+dtparam=i2c_arm=on
+dtparam=i2c1=on
+```
+
+Now reboot.
+
+Once your Raspberry Pi reboots, you can check for any components connected to the i2c bus by using i2cdetect;
+
+pi@raspberrypi ~ $ `sudo i2cdetect -y 1`
